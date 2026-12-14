@@ -1,0 +1,8 @@
+src/examarch-moused
+src/examarch-features
+src/examarch-score
+src/if_rowscore
+*.o
+__pycache__/
+results/
+*.pyc

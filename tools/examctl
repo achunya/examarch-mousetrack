@@ -1,0 +1,16 @@
+#!/bin/sh
+# examctl - control a running examarch-moused through its control FIFO.
+# usage:
+#   examctl new <student_id|label>   start a fresh recording
+#   examctl mark <text>              add a labeled marker (e.g. "attack_start")
+#   examctl stop                     close the current recording
+#   examctl ls                       list recorded sessions
+FIFO="${EXAMARCH_CTL:-/run/examarch/ctl}"
+DIR="${EXAMARCH_DIR:-/var/lib/examarch/sessions}"
+case "$1" in
+  new)  shift; printf 'new %s\n'  "$*" > "$FIFO" ;;
+  mark) shift; printf 'mark %s\n' "$*" > "$FIFO" ;;
+  stop) printf 'stop\n' > "$FIFO" ;;
+  ls)   ls -1 "$DIR" 2>/dev/null ;;
+  *)    echo "usage: examctl {new <id>|mark <text>|stop|ls}" >&2; exit 2 ;;
+esac

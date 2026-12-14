@@ -1,0 +1,73 @@
+{
+  "_comment": "Click targets of the study Google Form (copy), Firefox 159.0, F11, 1920x1080 at niri scale 1.15. Coordinates are PHYSICAL screen pixels (as in grim screenshots), y measured from the top of the page with the page scrolled to the top (scroll = 0). Measured from screenshots on 2026-11-22; max_scroll of pages 4 and 5 is inferred from card geometry (+-3 px).",
+  "screen": {"width": 1920, "height": 1080},
+  "calibration": {
+    "scale": 1.15,
+    "logical_px_per_count": 1.0,
+    "notch_px": 150.07,
+    "start_corner": [0, 1079.5]
+  },
+  "pages": [
+    {
+      "name": "1 consent + code",
+      "max_scroll": 0,
+      "items": [
+        {"type": "checkbox_one", "at": [631, 601]},
+        {"type": "dropdown", "open": [721, 777], "item_x": 700, "item_y0": 139, "item_dy": 55.33, "choose_from": 12},
+        {"type": "button", "at": [637, 874]}
+      ]
+    },
+    {
+      "name": "2 about you",
+      "max_scroll": 1121,
+      "items": [
+        {"type": "radio", "x": 631, "ys": [459, 505, 551, 597]},
+        {"type": "radio", "x": 631, "ys": [761, 807, 853, 899]},
+        {"type": "radio", "x": 631, "ys": [1063, 1109]},
+        {"type": "radio", "x": 631, "ys": [1274, 1320, 1366, 1412]},
+        {"type": "radio", "x": 631, "ys": [1576, 1622, 1668]},
+        {"type": "radio", "x": 631, "ys": [1831, 1878, 1924]},
+        {"type": "button", "at": [748, 2011]}
+      ]
+    },
+    {
+      "name": "3 exam experience",
+      "max_scroll": 491,
+      "items": [
+        {"type": "radio", "x": 631, "ys": [459, 505, 551, 597]},
+        {"type": "checkboxes", "x": 630, "ys": [786, 828, 869, 911, 952, 994]},
+        {"type": "radio", "x": 631, "ys": [1155, 1201, 1248, 1294]},
+        {"type": "button", "at": [748, 1381]}
+      ]
+    },
+    {
+      "name": "4 cheating",
+      "max_scroll": 1368,
+      "items": [
+        {"type": "grid", "cols": [815, 926, 1046, 1167, 1279], "rows": [581, 696, 823, 1031, 1227, 1377]},
+        {"type": "radio", "x": 631, "ys": [1611, 1657, 1703, 1749]},
+        {"type": "radio", "x": 631, "ys": [1940, 1987, 2033, 2079, 2125, 2171]},
+        {"type": "button", "at": [748, 2259]}
+      ]
+    },
+    {
+      "name": "5 measures",
+      "max_scroll": 1946,
+      "items": [
+        {"type": "grid", "cols": [803, 922, 1046, 1160, 1260], "rows": [585, 758, 874, 943, 1047]},
+        {"type": "grid", "cols": [806, 917, 1037, 1158, 1270], "rows": [1404, 1578, 1785, 1981]},
+        {"type": "radio", "x": 631, "ys": [2216, 2262, 2308, 2354, 2400]},
+        {"type": "radio", "x": 631, "ys": [2564, 2610, 2656, 2702, 2749]},
+        {"type": "button", "at": [748, 2836]}
+      ]
+    },
+    {
+      "name": "6 fatigue + submit",
+      "max_scroll": 0,
+      "items": [
+        {"type": "grid", "cols": [820, 901, 981, 1062, 1143], "rows": [512]},
+        {"type": "button", "at": [758, 611]}
+      ]
+    }
+  ]
+}

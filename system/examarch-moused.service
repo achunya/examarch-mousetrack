@@ -1,0 +1,34 @@
+[Unit]
+# ExamArch pointer telemetry. Root service, independent of the kiosk session —
+# the unprivileged "kiosk" user cannot read /dev/input (no "input" group), so
+# only this service records pointer data. Pointer devices only; no keyboards.
+Description=ExamArch pointer telemetry logger
+After=systemd-user-sessions.service
+# Sessions are written to /var/lib/examarch/sessions. In the live image this directory
+# is on a persistent partition that is mounted before the service starts.
+
+[Service]
+Type=simple
+# Start idle: the exam flow opens a session over the FIFO once the student is
+# identified ("new <student_id>"), so files are named per student.
+ExecStartPre=/usr/bin/install -d -m 0750 /run/examarch
+ExecStart=/usr/local/bin/examarch-moused -o /var/lib/examarch/sessions -c /run/examarch/ctl -i
+Restart=always
+RestartSec=1
+
+# Hardening: this reads input devices and writes only its data dir.
+User=root
+ProtectSystem=strict
+ReadWritePaths=/var/lib/examarch /run/examarch
+ProtectHome=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
