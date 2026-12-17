@@ -121,6 +121,30 @@ R3=$(sel attack remote | grep '_r_03$')
 "$PY" "$ML/plot_adaptive.py" --relay "$R3" --adaptive "$OUT/adaptive/pchip/$(basename "$R3")" \
       --genuine $(sel genuine human 1) --out "$OUT/fig_adaptive.pdf"
 
+log "12a. baseline without ML: interval rule (median interval between motion frames)"
+"$PY" "$ML/interval_rule.py" --genuine $(sel genuine) \
+      --set test $(sel test) --set touchpad $(sel genuine_other_device touchpad) \
+      --set L1 $(sel attack L1) --set L2 $(sel attack L2) --set L3 $(sel attack L3) \
+      --set replay $(sel attack replay) --set remote $(sel attack remote) \
+      --set adaptive_lin "$OUT"/adaptive/lin/*_r_* --set adaptive_pchip "$OUT"/adaptive/pchip/*_r_* \
+      --set adaptive_jit "$OUT"/adaptive/jit/*_r_* --out "$OUT/interval_rule.txt"
+
+log "12b. sensitivity: AUC within each fold (same model) and attacks scored by the frozen model"
+"$PY" "$ML/sensitivity.py" --human "$OUT/features/genuine.csv" --attacks "$OUT/features/attacks.csv" \
+      --extra lin="$OUT/adaptive/lin_features.csv" pchip="$OUT/adaptive/pchip_features.csv" jit="$OUT/adaptive/jit_features.csv" \
+      --out "$OUT/sensitivity.txt"
+: > "$OUT/final_model/attack_scores.txt"
+for d in $(sel attack L1,L2,L3,remote) "$OUT"/adaptive/lin/*_r_* "$OUT"/adaptive/pchip/*_r_* "$OUT"/adaptive/jit/*_r_*; do
+  v=$(basename "$(dirname "$d")"); case "$v" in lin|pchip|jit) ;; *) v=recorded;; esac
+  printf '%s %s ' "$v" "$(basename "$d")" >> "$OUT/final_model/attack_scores.txt"
+  "$SCORE" -m "$OUT/final_model/if_model.txt" -t "$THRF" "$d" | grep -E 'score|verdict' | tr -s ' \n' ' ' >> "$OUT/final_model/attack_scores.txt"
+  echo >> "$OUT/final_model/attack_scores.txt"
+done
+awk '{ split($2,a,"_"); g=($1=="recorded") ? ((a[2]=="a") ? a[3] : "remote") : "adaptive_" $1;
+       n[g]++; if ($0 ~ /FLAG/) f[g]++ }
+     END { for (g in n) printf "  %-16s frozen model flagged %d/%d\n", g, f[g]+0, n[g] }' \
+    "$OUT/final_model/attack_scores.txt" | sort | tee -a "$OUT/sensitivity.txt"
+
 log "12. summary"
 {
   echo "# Summary ($(date -u +%Y-%m-%dT%H:%MZ))"
@@ -133,5 +157,7 @@ log "12. summary"
     echo; echo "## $f"; grep -E '^[a-z]+: threshold|  (L[123]|remote|touchpad|test)' "$OUT/$f.txt" || true
   done
   echo; echo "## Remote by order"; cat "$OUT/order.txt"
+  echo; echo "## Interval rule (no ML)"; cat "$OUT/interval_rule.txt"
+  echo; echo "## Sensitivity"; cat "$OUT/sensitivity.txt"
 } > "$OUT/summary.md"
 echo "done: $OUT/summary.md, $OUT/fig_sessions.pdf, $OUT/fig_adaptive.pdf"

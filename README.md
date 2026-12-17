@@ -38,6 +38,8 @@ system/     systemd unit for the logger inside the live image
 | `ml/adaptive_remote.py` | offline adaptive attacker: re-emits relay sessions as a smooth 1 kHz signal |
 | `ml/fix_corner_frame.py` | corrects the first frame of bot sessions recorded before the idle-frame fix (22 Nov 2026) |
 | `ml/order_check.py` | remote sessions by order (practice vs. remote channel) |
+| `ml/interval_rule.py` | baseline without ML: median interval between motion frames, same quantile rule for the threshold |
+| `ml/sensitivity.py` | AUC computed within each fold with one model (sensitivity check of the pooled AUC) |
 | `ml/plot_sessions.py`, `plot_adaptive.py` | the two result figures |
 | `tools/create_google_form.gs` | builds the questionnaire that participants filled in with the mouse (the study used a Russian translation with the same items) |
 | `tools/examctl` | starts and stops recordings of a running logger through its control FIFO |
@@ -75,7 +77,9 @@ The script reads `manifest.csv` of the dataset and, in order:
 9. touchpad users and the test group scored like attacks;
 10. the adaptive remote attacker (linear, PCHIP, PCHIP with jitter, PCHIP without click/rhythm features);
 11. remote sessions by order (practice vs. remote channel);
-12. both figures of the paper and `results/summary.md`.
+12. the interval rule without ML, and the sensitivity checks (AUC within each fold;
+    bots and remote sessions scored by the final model);
+13. both figures of the paper and `results/summary.md`.
 
 All steps use fixed seeds; the run takes about 5 minutes on a laptop. Compare
 `results/summary.md` with `docs/expected_summary.md`; two independent runs give

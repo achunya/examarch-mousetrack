@@ -121,3 +121,36 @@ author (insider)                                 0.5          1.3       219.239
 remote 25 days after own genuine session         0.2          1.2       114.659
 remote after own genuine session                 0.8          1.2       219.870
 remote before own genuine session                0.3          1.0       121.209
+
+## Interval rule (no ML)
+interval rule: threshold 2.0470 ms (from 47 genuine sessions, alpha 0.05)
+  genuine medians: 1.019-2.975 ms; LOPO flagged 2/47; in-sample flagged 1/47
+  test             flagged 0/8   median range 1.033-2.035 ms   
+  touchpad         flagged 5/5   median range 7.231-7.261 ms   tch01 tch02 tch03 tch04 tch05
+  L1               flagged 0/5   median range 1.994-1.996 ms   
+  L2               flagged 0/5   median range 1.001-1.001 ms   
+  L3               flagged 0/5   median range 1.001-1.001 ms   
+  replay           flagged 0/5   median range 1.926-1.998 ms   
+  remote           flagged 11/11   median range 16.497-17.007 ms   r_01 r_02 r_03 r_04 r_05 r_06 r_07 r_08 r_09 r_10 r_11
+  adaptive_lin     flagged 4/11   median range 1.000-3.000 ms   r_06 r_08 r_10 r_11
+  adaptive_pchip   flagged 2/11   median range 1.000-3.000 ms   r_08 r_10
+  adaptive_jit     flagged 5/11   median range 1.193-2.920 ms   r_06 r_08 r_09 r_10 r_11
+
+## Sensitivity
+Isolation Forest AUC: pooled (as in the paper) vs. within each fold (same model), mean over folds
+group            session pooled  per fold  window pooled  per fold
+L1                        1.000     1.000          0.996     0.997
+L2                        0.974     0.983          0.940     0.942
+L3                        0.923     0.945          0.838     0.840
+remote                    1.000     1.000          0.985     0.986
+lin                       0.911     0.919          0.783     0.782
+pchip                     0.928     0.928          0.810     0.810
+jit                       0.942     0.952          0.840     0.840
+largest difference: 0.021
+  L1               frozen model flagged 5/5
+  L2               frozen model flagged 4/5
+  L3               frozen model flagged 1/5
+  adaptive_jit     frozen model flagged 3/11
+  adaptive_lin     frozen model flagged 2/11
+  adaptive_pchip   frozen model flagged 2/11
+  remote           frozen model flagged 11/11
